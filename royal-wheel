@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Royal Shop | گردونه شانس</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+margin:0;
+width:100%;
+min-height:100%;
+font-family:Tahoma,Arial,sans-serif;
+background:#090909;
+color:#fff;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:
+radial-gradient(circle at 50% 35%,#30230b 0,#120f08 35%,#050505 75%);
+}
+
+.container{
+width:100%;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:20px;
+text-align:center;
+}
+
+.logo{
+font-family:Georgia,serif;
+font-size:34px;
+font-weight:bold;
+letter-spacing:3px;
+color:#f5d675;
+text-shadow:0 0 15px #a87819;
+margin-bottom:5px;
+}
+
+.subtitle{
+font-size:14px;
+color:#eee;
+margin-bottom:25px;
+}
+
+.wheel-wrap{
+position:relative;
+width:min(88vw,360px);
+height:min(88vw,360px);
+}
+
+.pointer{
+position:absolute;
+z-index:5;
+top:-15px;
+left:50%;
+transform:translateX(-50%);
+width:0;
+height:0;
+border-left:18px solid transparent;
+border-right:18px solid transparent;
+border-top:42px solid #f8d96c;
+filter:drop-shadow(0 3px 5px #000);
+}
+
+.wheel{
+position:absolute;
+inset:0;
+border-radius:50%;
+border:9px solid #e0b94f;
+box-shadow:
+0 0 0 4px #6e4d13,
+0 0 30px rgba(244,202,89,.45),
+inset 0 0 25px #000;
+overflow:hidden;
+transition:transform 5s cubic-bezier(.12,.72,.15,1);
+
+background:conic-gradient(
+#171717 0deg 45deg,
+#c49a32 45deg 90deg,
+#242424 90deg 135deg,
+#d7b34e 135deg 180deg,
+#171717 180deg 225deg,
+#c49a32 225deg 270deg,
+#242424 270deg 315deg,
+#d7b34e 315deg 360deg
+);
+}
+
+.label{
+position:absolute;
+left:50%;
+top:50%;
+width:100%;
+height:100%;
+transform:translate(-50%,-50%);
+}
+
+.label span{
+position:absolute;
+left:50%;
+top:50%;
+width:105px;
+margin-left:-52px;
+margin-top:-9px;
+font-size:13px;
+font-weight:bold;
+color:white;
+text-shadow:0 2px 4px #000;
+}
+
+.l1{transform:rotate(22.5deg) translateY(-135px)}
+.l2{transform:rotate(67.5deg) translateY(-135px)}
+.l3{transform:rotate(112.5deg) translateY(-135px)}
+.l4{transform:rotate(157.5deg) translateY(-135px)}
+.l5{transform:rotate(202.5deg) translateY(-135px)}
+.l6{transform:rotate(247.5deg) translateY(-135px)}
+.l7{transform:rotate(292.5deg) translateY(-135px)}
+.l8{transform:rotate(337.5deg) translateY(-135px)}
+
+.center{
+position:absolute;
+z-index:4;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+width:72px;
+height:72px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle,#fff1a2,#d3a936,#765313);
+border:5px solid #fff0a0;
+box-shadow:0 0 20px #e8c45d;
+color:#251a05;
+font-family:Georgia,serif;
+font-weight:bold;
+}
+
+button{
+margin-top:30px;
+width:min(320px,85vw);
+padding:15px;
+border:none;
+border-radius:35px;
+background:linear-gradient(135deg,#ffe990,#b9851d,#f3d36b);
+color:#211805;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 7px 25px rgba(0,0,0,.45);
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.result{
+display:none;
+margin-top:20px;
+padding:18px 25px;
+border:1px solid #d6ae43;
+border-radius:18px;
+background:rgba(0,0,0,.7);
+box-shadow:0 0 25px rgba(220,174,57,.2);
+}
+
+.result.show{
+display:block;
+}
+
+.result h2{
+margin:0 0 10px;
+color:#f5d56d;
+}
+
+.code{
+display:inline-block;
+margin-top:10px;
+padding:8px 16px;
+border:1px dashed #e4bd52;
+border-radius:8px;
+color:#ffe58b;
+font-weight:bold;
+direction:ltr;
+}
+
+.note{
+margin-top:14px;
+font-size:10px;
+color:#999;
+}
+
+@media(max-width:400px){
+.logo{font-size:27px}
+.subtitle{font-size:12px}
+.label span{font-size:11px}
+.l1,.l2,.l3,.l4,.l5,.l6,.l7,.l8{
+transform:rotate(var(--r)) translateY(-112px)
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">♛ ROYAL SHOP</div>
+
+<div class="subtitle">
+گردونه شانس رویال شاپ ✨<br>
+شانست رو امتحان کن و جایزه‌ات رو ببر!
+</div>
+
+<div class="wheel-wrap">
+
+<div class="pointer"></div>
+
+<div class="wheel" id="wheel">
+
+<div class="label">
+<span class="l1" style="--r:22.5deg">۵٪ تخفیف</span>
+<span class="l2" style="--r:67.5deg">۱۰٪ تخفیف</span>
+<span class="l3" style="--r:112.5deg">۱۵٪ تخفیف</span>
+<span class="l4" style="--r:157.5deg">ارسال رایگان</span>
+<span class="l5" style="--r:202.5deg">کد ویژه</span>
+<span class="l6" style="--r:247.5deg">شانس دوباره</span>
+<span class="l7" style="--r:292.5deg">جایزه ویژه</span>
+<span class="l8" style="--r:337.5deg">دوباره تلاش کن</span>
+</div>
+
+</div>
+
+<div class="center">ROYAL</div>
+
+</div>
+
+<button id="spin" onclick="spin()">🎁 چرخاندن گردونه</button>
+
+<div class="result" id="result">
+<h2>🎉 مبارکه!</h2>
+<div id="message"></div>
+<div class="code" id="code"></div>
+</div>
+
+<div class="note">
+کد جایزه را برای دریافت تخفیف در روبیکا برای Royal Shop ارسال کنید.
+</div>
+
+</div>
+
+<script>
+
+const prizes=[
+["۵٪ تخفیف","ROYAL5"],
+["۱۰٪ تخفیف","ROYAL10"],
+["۱۵٪ تخفیف","ROYAL15"],
+["ارسال رایگان","ROYALFREE"],
+["کد ویژه","ROYALVIP"],
+["شانس دوباره","TRYAGAIN"],
+["جایزه ویژه","ROYALGIFT"],
+["دوباره تلاش کن","TRYAGAIN"]
+];
+
+let rotation=0;
+let spinning=false;
+
+function spin(){
+
+if(spinning)return;
+
+spinning=true;
+
+const button=document.getElementById("spin");
+const wheel=document.getElementById("wheel");
+const result=document.getElementById("result");
+
+button.disabled=true;
+result.classList.remove("show");
+
+const winner=Math.floor(Math.random()*prizes.length);
+const angle=360/prizes.length;
+
+const target=360-(winner*angle+angle/2);
+
+rotation+=360*6+target;
+
+wheel.style.transform="rotate("+rotation+"deg)";
+
+setTimeout(()=>{
+
+const prize=prizes[winner];
+
+document.getElementById("message").innerHTML=
+"شما برنده <b>"+prize[0]+"</b> شدید!";
+
+document.getElementById("code").innerText=
+prize[1];
+
+result.classList.add("show");
+
+spinning=false;
+button.disabled=false;
+
+},5200);
+
+}
+
+</script>
+
+</body>
+</html>
